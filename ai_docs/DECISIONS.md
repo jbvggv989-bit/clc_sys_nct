@@ -4579,3 +4579,15 @@ The user requested removing all location mentions and phone numbers across the f
   - `src/components/WhatsappButton.tsx`: Stubbed component to return `null`.
 - **Rule Verification:**
   - Verified with `npm run build` (0 TypeScript / compiler errors).
+
+---
+
+### DEC-155: Enhanced Login Network Failure & Supabase Inactivity Handling
+
+- **Date:** 2026-11-26
+- **Context:**
+  When a Supabase free-tier project is paused due to 7+ days of inactivity, browser network requests to `*.supabase.co` throw `Failed to fetch`. The raw error was confusing to non-technical staff.
+- **Changes:**
+  - `src/app/login/page.tsx`: Caught `Failed to fetch` and presented a clear actionable prompt directing the administrator to restore the project from `supabase.com/dashboard`.
+- **Rule Verification:**
+  - Verified with `npm run build` (0 TypeScript / compiler errors).

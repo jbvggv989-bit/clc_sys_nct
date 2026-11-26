@@ -172,7 +172,12 @@ export default function UnifiedStaffLoginPage() {
         setLoading(false);
       }
     } catch (err: any) {
-      setError(err.message || "An unexpected error occurred. Please try again.");
+      const rawMsg = err?.message || "";
+      if (/failed to fetch/i.test(rawMsg)) {
+        setError("Cannot connect to Supabase database. Your Supabase project may be paused due to inactivity. Please go to supabase.com/dashboard and click 'Restore project'.");
+      } else {
+        setError(rawMsg || "An unexpected error occurred. Please try again.");
+      }
       setLoading(false);
     }
   }
