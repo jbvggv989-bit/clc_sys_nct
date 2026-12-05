@@ -8,7 +8,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-marcellus), Georgia, serif;
+  --font-heading: var(--font-playfair), var(--font-marcellus), Georgia, serif;
+  --font-wordmark: var(--font-marcellus), Georgia, serif;
   --font-mono: ui-monospace, monospace;
   --color-primary: var(--color-brand-primary);
   --color-primary-foreground: var(--color-brand-light);
@@ -32,33 +33,44 @@
 }
 
 :root {
-  --color-brand-primary: #142B4A;
-  --color-brand-dark: #0D1C30;
-  --color-brand-secondary: #8FA3B8;
-  --color-brand-sand: #E2E8F0;
-  --color-brand-light: #FFFFFF;
-  --color-brand-tint: #F8FAFC;
-  --color-brand-accent: #36A6A0;
-  --color-brand-primary-hover: #0E1F36;
+  /* Alabaster Ivory & Deep Forest Green Sanctuary Tokens */
+  --color-brand-primary: #1A2E22;
+  --color-brand-dark: #18241C;
+  --color-brand-secondary: #5E6B61;
+  --color-brand-sand: #E3DFD5;
+  --color-brand-light: #F7F5F0;
+  --color-brand-tint: #EFECE4;
+  --color-brand-accent: #C4AE7C;
+  --color-brand-primary-hover: #122118;
 
   --cr-primary: var(--color-brand-primary);
+  --cr-primary-hover: var(--color-brand-primary-hover);
   --cr-dark: var(--color-brand-dark);
+  --cr-ink: var(--color-brand-dark);
+  --cr-muted-ink: var(--color-brand-secondary);
   --cr-secondary: var(--color-brand-tint);
   --cr-accent: var(--color-brand-accent);
-  --cr-white: var(--color-brand-light);
+  --cr-white: #FBFBF9;
+  --cr-ivory: var(--color-brand-light);
   --cr-divider: var(--color-brand-sand);
+  --cr-outline-border: #CFC9BC;
+  --cr-surface-hover: rgba(26, 46, 34, 0.045);
+  --cr-glass: rgba(247, 245, 240, 0.84);
+  --cr-glass-border: rgba(255, 255, 255, 0.65);
+  --cr-shadow-photo: 0 14px 40px rgba(42, 46, 38, 0.08);
+  --cr-shadow-glass: 0 4px 20px rgba(26, 46, 34, 0.1);
   --cr-dark-divider: rgba(255, 255, 255, 0.1);
   --cr-error: rgb(230, 87, 87);
   --cr-success: rgb(34, 148, 63);
 
   --background: var(--color-brand-light);
   --foreground: var(--color-brand-dark);
-  --card: var(--color-brand-light);
+  --card: #FBFBF9;
   --card-foreground: var(--color-brand-dark);
-  --popover: var(--color-brand-light);
+  --popover: #FBFBF9;
   --popover-foreground: var(--color-brand-dark);
   --primary: var(--color-brand-primary);
-  --primary-foreground: var(--color-brand-light);
+  --primary-foreground: #FBFBF9;
   --secondary: var(--color-brand-tint);
   --secondary-foreground: var(--color-brand-dark);
   --muted: var(--color-brand-sand);
@@ -92,7 +104,16 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    color: var(--color-brand-primary);
-    line-height: 1.2;
+    color: var(--cr-ink);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

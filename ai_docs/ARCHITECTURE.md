@@ -6,7 +6,7 @@
 
 ---
 
-> **Notice (DEC-156, 2026-12-05):** Application pages, API routes, and components have been wiped to a clean starter shell (`src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `src/app/global-error.tsx`) while preserving framework configs, `supabase/` migrations, Sentry files, and core helpers (`supabaseClient.ts`, `supabaseServer.ts`, `stallGuardFetch.ts`, `verifyToken.ts`, `utils.ts`).
+> **Notice (DEC-156, 2026-12-05; updated DEC-157, 2026-12-05):** Application pages, API routes, and components were wiped to a clean starter shell (`DEC-156`) while preserving framework configs, `supabase/` migrations, Sentry files, and core helpers (`supabaseClient.ts`, `supabaseServer.ts`, `stallGuardFetch.ts`, `verifyToken.ts`, `utils.ts`). The editorial split-screen Navbar + Hero landing section (`DEC-157`) has now been built on `src/app/page.tsx` using `src/components/HomeLandingShell.tsx`, `Navbar.tsx`, `HeroSection.tsx`, `ClinicLogo.tsx`, `src/config/client.ts`, `src/lib/translations.ts`, and `public/images/hero-reception.jpg`.
 
 ## Stack
 
@@ -245,15 +245,15 @@ these fallbacks route by route as each table is confirmed in production.
 Brand colors are CSS custom properties in `src/app/globals.css` (`:root`):
 
 ```css
---color-brand-primary: #142B4A;   /* Navy Blue (primary) */    --cr-primary: var(--color-brand-primary);
---color-brand-dark:    #0D1C30;   /* Deep Navy */                              --cr-dark:    var(--color-brand-dark);
---color-brand-secondary: #8FA3B8; /* Slate Blue (secondary) */
---color-brand-sand:    #E2E8F0;   /* Slate Border */                              --cr-divider: var(--color-brand-sand);
---color-brand-light:   #FFFFFF;   /* Pure White */                              --cr-white:   var(--color-brand-light);
---color-brand-tint:    #F8FAFC;   /* Slate Tint Canvas */                              --cr-secondary: var(--color-brand-tint);
---color-brand-accent:  #36A6A0;   /* Teal (accent) */     --cr-accent:  var(--color-brand-accent);
---color-brand-primary-hover: #0E1F36;
-/* plus --cr-error, --cr-success, --cr-dark-divider and the shadcn semantic aliases (--primary, --card, …) */
+--color-brand-primary: #1A2E22;   /* Deep Forest Green (primary) */ --cr-primary: var(--color-brand-primary);
+--color-brand-dark:    #18241C;   /* Deep Forest Ink */             --cr-dark:    var(--color-brand-dark);
+--color-brand-secondary: #5E6B61; /* Muted Sage Olive (secondary) */
+--color-brand-sand:    #E3DFD5;   /* Warm Stone Hairline */        --cr-divider: var(--color-brand-sand);
+--color-brand-light:   #F7F5F0;   /* Warm Alabaster Ivory */       --cr-ivory:   var(--color-brand-light);
+--color-brand-tint:    #EFECE4;   /* Warm Sand Tint */             --cr-secondary: var(--color-brand-tint);
+--color-brand-accent:  #C4AE7C;   /* Warm Royal Gold (accent) */   --cr-accent:  var(--color-brand-accent);
+--color-brand-primary-hover: #122118;
+/* plus --cr-white (#FBFBF9), --cr-ink, --cr-muted-ink, --cr-outline-border, --cr-glass, --cr-error, --cr-success */
 ```
 
 New code must use `var(--cr-primary)` / `var(--cr-accent)` (project rule 1). **Resolved 2026-09-30

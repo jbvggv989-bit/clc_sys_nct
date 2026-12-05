@@ -4609,3 +4609,21 @@ The user requested removing all location mentions and phone numbers across the f
   - **Clean Starter Shell:** Replaced `src/app/layout.tsx`, `src/app/globals.css`, `src/app/page.tsx`, and `README.md` with a clean minimal starter template using the configured fonts (`Marcellus`, `Sora`), Tailwind CSS v4 + shadcn tokens, and brand CSS variables.
 - **Rule Verification:**
   - Verified with `npm run typecheck`, `npm run lint`, and `npm run build` (0 TypeScript / compiler errors).
+
+---
+
+### DEC-157: Redesigned Editorial Split-Screen Navbar & Hero Section
+
+- **Date:** 2026-12-05
+- **Context:**
+  Rebuilt the public landing page header and hero section on top of the clean starter shell using a 50/50 split-screen editorial layout on a warm alabaster ivory canvas (`#F7F5F0`) with deep forest-green accents (`#1A2E22`), high-contrast serif typography (`Playfair Display` + `Marcellus`), and `Sora` sans-serif UI copy.
+- **Changes:**
+  - `src/app/globals.css`: Updated brand tokens to warm alabaster ivory (`--cr-ivory`), deep forest green (`--cr-primary`), muted sage ink (`--cr-muted-ink`), warm stone hairline (`--cr-divider`), and frosted-glass badge variables (`--cr-glass`, `--cr-glass-border`).
+  - `src/app/layout.tsx`: Added `Playfair_Display` (`--font-playfair`) alongside `Marcellus` (`--font-marcellus`) and `Sora` (`--font-sora`), with `CLIENT`-driven metadata.
+  - `src/config/client.ts` & `src/lib/translations.ts`: Restored centralized client configuration (`CLIENT`) and bilingual (`en`/`ar`) hero + navigation copy.
+  - `src/components/ClinicLogo.tsx`: Botanical leaf emblem SVG paired with uppercase serif wordmark.
+  - `src/components/Navbar.tsx`: Sticky header with botanical logo left, 5 centered nav links (`Home` bolded active, `About`, `Services`, `Results`, `Contact`), `EN ⌄` language switcher, `Login` link, `Book Now` forest-green pill CTA, mobile drawer, and bottom hairline divider.
+  - `src/components/HeroSection.tsx`: 50/50 split-screen editorial hero with eyebrow (`NEW CAIRO · SHEIKH ZAYED`), two-line serif headline (`"Refined Beauty, Rooted in Science."`), subtitle, dual pill CTAs (`Book Consultation →` and `Explore Services`), bottom hairline trust strip (`4.5 ★ Google Rating · 1,000+ Reviews · 15+ Years Excellence`), tall rounded reception photo (`public/images/hero-reception.jpg`), and bottom-left frosted-glass availability badge (`Next Available: Today, 2:00 PM · New Cairo`).
+  - `src/components/HomeLandingShell.tsx` & `src/app/page.tsx`: Composed bilingual/RTL-aware landing shell.
+- **Rule Verification:**
+  - Verified with `npm run lint`, `npm run typecheck`, and `npm run build`.

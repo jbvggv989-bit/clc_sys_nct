@@ -1,5 +1,5 @@
+import { HomeLandingShell } from "@/components/HomeLandingShell";
+
 export default function HomePage() {
-  return (
-    <main className="min-h-screen bg-background text-foreground" />
-  );
+  return <HomeLandingShell />;
 }

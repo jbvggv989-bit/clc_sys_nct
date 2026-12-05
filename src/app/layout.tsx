@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
-import { Marcellus, Sora } from "next/font/google";
+import { Marcellus, Playfair_Display, Sora } from "next/font/google";
 import "./globals.css";
+import { CLIENT } from "@/config/client";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  display: "swap",
+});
 
 const marcellus = Marcellus({
   weight: "400",
@@ -10,15 +17,15 @@ const marcellus = Marcellus({
 });
 
 const sora = Sora({
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
   subsets: ["latin"],
   variable: "--font-sora",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "App Starter",
-  description: "Next.js + Tailwind CSS v4 + shadcn/ui + Supabase starter template.",
+  title: `${CLIENT.name} | Refined Beauty, Rooted in Science`,
+  description:
+    "Bespoke dermatology, aesthetic medicine, and wellness tailored to your natural radiance in New Cairo & Sheikh Zayed.",
 };
 
 export default function RootLayout({
@@ -29,10 +36,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${marcellus.variable} ${sora.variable}`}
+      className={`${playfair.variable} ${marcellus.variable} ${sora.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased" suppressHydrationWarning>
+      <body
+        className="min-h-screen bg-background font-sans text-foreground antialiased"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>
