@@ -1,6 +1,6 @@
 # ai_docs — Revera Clinics Agent Knowledge Base
 
-> **Last Updated:** 2026-10-30 (DEC-155: Enhanced Login Network Failure & Supabase Inactivity Handling)
+> **Last Updated:** 2026-10-30 (DEC-156: Enhanced Login Network Failure & Supabase Inactivity Handling)
 > **Branch:** dev (these docs do not belong on main/production)
 > **Maintained by:** Project manager. Updated whenever architecture, decisions, or risks change.
 

@@ -6,6 +6,8 @@
 
 ---
 
+> **Notice (DEC-156, 2026-12-05):** Application pages, API routes, and components have been wiped to a clean starter shell (`src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `src/app/global-error.tsx`) while preserving framework configs, `supabase/` migrations, Sentry files, and core helpers (`supabaseClient.ts`, `supabaseServer.ts`, `stallGuardFetch.ts`, `verifyToken.ts`, `utils.ts`).
+
 ## Stack
 
 | Concern | Technology |

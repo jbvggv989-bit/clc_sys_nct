@@ -8,6 +8,8 @@
 
 ---
 
+> **Notice (DEC-156, 2026-12-05):** Application code (`src/app/*`, `src/components/`, `src/app/api/*`, `public/`, `data/`, `tests/`) was intentionally reset to a clean minimal starter shell so the team can rebuild from scratch on top of the preserved Next.js/Tailwind/shadcn/Sentry frameworks, `supabase/` database schema, and core `src/lib/supabase*.ts` + `verifyToken.ts` helpers.
+
 ## What Is This System?
 
 A clinic management platform built for Revera Clinics (the first, reference client) and designed to be delivered as

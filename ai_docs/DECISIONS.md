@@ -4591,3 +4591,21 @@ The user requested removing all location mentions and phone numbers across the f
   - `src/app/login/page.tsx`: Caught `Failed to fetch` and presented a clear actionable prompt directing the administrator to restore the project from `supabase.com/dashboard`.
 - **Rule Verification:**
   - Verified with `npm run build` (0 TypeScript / compiler errors).
+
+---
+
+### DEC-156: Clean Starter Shell Reset (Preserve Frameworks, Theme, & Database)
+
+- **Date:** 2026-12-05
+- **Context:**
+  The user and team requested deleting all existing application pages, components, API routes, tests, data, and assets so they can build their system from scratch while keeping the same Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 / shadcn/ui / Sentry / Vitest setup, Supabase PostgreSQL schema (`supabase/`), and core Supabase helper clients.
+- **Changes:**
+  - **Removed:** All `src/app/*` feature pages and `src/app/api/*` routes, `src/components/`, `src/config/`, `src/contexts/`, `src/hooks/`, `src/types/`, `src/middleware.ts`, all feature modules in `src/lib/`, `public/`, `data/`, `tests/`, `scratch/`, `scripts/`, and legacy root docs.
+  - **Preserved:**
+    - Root configs: `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `components.json`, `vitest.config.ts`, `vercel.json`, `.nvmrc`, `.gitignore`, `.env.local*`.
+    - Database schema: `supabase/` (all migrations & `complete_schema.sql`).
+    - Core helpers: `src/lib/supabaseClient.ts`, `src/lib/supabaseServer.ts`, `src/lib/stallGuardFetch.ts`, `src/lib/verifyToken.ts`, `src/lib/utils.ts`.
+    - Sentry instrumentation: `src/instrumentation.ts`, `src/instrumentation-client.ts`, `src/sentry.edge.config.ts`, `src/sentry.server.config.ts`, `src/app/global-error.tsx`.
+  - **Clean Starter Shell:** Replaced `src/app/layout.tsx`, `src/app/globals.css`, `src/app/page.tsx`, and `README.md` with a clean minimal starter template using the configured fonts (`Marcellus`, `Sora`), Tailwind CSS v4 + shadcn tokens, and brand CSS variables.
+- **Rule Verification:**
+  - Verified with `npm run typecheck`, `npm run lint`, and `npm run build` (0 TypeScript / compiler errors).
